@@ -1,10 +1,99 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Survey findings dashboard on cybersecurity awareness among working women"><title>CyberAware | Survey Findings Dashboard</title><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><style>
-:root{--navy:#17324d;--blue:#286b9b;--teal:#168b87;--bg:#f4f7fb;--ink:#233044;--muted:#66758a;--white:#fff;--line:#e5ebf2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}.hero{background:linear-gradient(120deg,#17324d,#286b9b);color:white;padding:38px 20px}.wrap{max-width:1180px;margin:auto;padding:0 18px}.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px)}.hero p{margin:0;max-width:800px;color:#e5eff8}.tag{display:inline-block;margin-bottom:10px;padding:5px 10px;border:1px solid #ffffff55;border-radius:30px;font-size:12px;letter-spacing:.4px}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:24px auto}.metric,.chart-card,.note{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px #19324a0b}.metric{padding:18px}.metric .label{color:var(--muted);font-size:13px}.metric strong{display:block;font-size:30px;color:var(--navy);margin:3px 0}.metric small{color:var(--muted)}.section-title{margin:30px 0 14px;color:var(--navy);font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-bottom:26px}.chart-card{padding:18px;min-width:0}.chart-card h3{font-size:16px;margin:0 0 12px;color:var(--navy)}.canvas-wrap{height:310px;position:relative}.note{padding:18px 20px;margin:20px 0 32px;color:#46566b}.note h3{margin:0 0 8px;color:var(--navy)}.note ul{margin:8px 0 0;padding-left:20px}.footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}@media(max-width:560px){.hero{padding:28px 16px}.canvas-wrap{height:280px}.chart-card{padding:14px}}
-</style></head><body><header class="hero"><div class="wrap"><span class="tag">CYBERAWARE · SURVEY FINDINGS</span><h1>Cybersecurity Awareness Among Working Women</h1><p>Interactive dashboard presenting the survey responses on digital platform use, cybersecurity awareness, cyber threats, workplace policies, reporting and support.</p></div></header><main class="wrap"><section class="summary" id="summary"></section><h2 class="section-title">Survey charts and findings</h2><section class="grid" id="charts"></section><section class="note"><h3>How to read this dashboard</h3><ul><li>Based on the survey spreadsheet containing <b>101 responses.</li><li>Single-choice charts show the number of respondents in each answer category.</li><li>Threat types and impacts were multi-select questions. A respondent may select more than one option, so their totals can exceed the number of respondents.</li><li>These are descriptive survey results and do not establish cause and effect.</li><li>Personal identifiers such as names, email addresses and mobile numbers are not displayed.</li></ul></section></main><footer class="footer">CyberAware · Survey Findings Dashboard</footer><script>
-const summaryData = [{"label": "Total responses", "value": "101", "note": "Survey participants"}, {"label": "Somewhat aware", "value": "40", "note": "39.6% of respondents"}, {"label": "Reported direct experience", "value": "11", "note": "10.9% answered Yes"}, {"label": "Not aware of workplace policy", "value": "56", "note": "55.4% of respondents"}];
-const chartData = [{"id": "background", "title": "Respondents by Professional Background", "type": "doughnut", "labels": ["Education / Academics", "Corporate / Private Sector", "Other", "Business / Self-employed", "Healthcare", "Government / Public Sector", "Banking / Finance / Insurance", "IT / Technology"], "values": [28, 17, 17, 15, 7, 7, 5, 5], "multi": false}, {"id": "usage", "title": "Digital Platform Usage Frequency", "type": "bar", "labels": ["Several times a day", "Only when required", "Almost continuously", "Occasionally"], "values": [45, 26, 24, 6], "multi": false}, {"id": "awareness", "title": "Cybersecurity Awareness Level", "type": "doughnut", "labels": ["Somewhat Aware", "Very Aware", "Neutral", "Not Aware at all", "Less Aware"], "values": [40, 22, 16, 15, 8], "multi": false}, {"id": "familiarity", "title": "Familiarity with Common Cyber Threats", "type": "bar", "labels": ["Not Familiar", "Partially Familiar", "Yes, Fully Familiar", "Heard of but not clear"], "values": [33, 28, 23, 17], "multi": false}, {"id": "importance", "title": "Importance of Cybersecurity Awareness", "type": "bar", "labels": ["Extremely Important", "Very Important", "Less Important", "Not Important", "Moderately Important"], "values": [45, 30, 12, 9, 5], "multi": false}, {"id": "experience", "title": "Experience of Cyber Threats or Online Harassment", "type": "doughnut", "labels": ["No", "Maybe / Not Sure", "Yes"], "values": [71, 19, 11], "multi": false}, {"id": "threat_types", "title": "Types of Cyber Threats Encountered or Observed", "type": "bar", "labels": ["Phishing Emails / Fake Links", "Financial Fraud / Online Transaction Fraud", "Impersonation / Fake Profiles in your name", "Online Harassment / Stalking / Trolling", "Data Leakage / Confidential Information Leak", "Morphing of Photos / Videos / Deepfake", "Unauthorized access to work accounts (Email Hacking)", "Sextortion / Blackmail", "Cyberbullying from colleagues/clients"], "values": [45, 25, 22, 21, 20, 20, 17, 10, 8], "multi": true}, {"id": "suspicious", "title": "Frequency of Suspicious Emails, Messages or Calls", "type": "bar", "labels": ["Never", "Occasionally", "Rarely", "Very Frequently"], "values": [32, 29, 28, 12], "multi": false}, {"id": "privacy", "title": "Privacy Violation Experience", "type": "doughnut", "labels": ["No", "Prefer not to say", "Observed with colleagues", "Yes, Faced directly"], "values": [75, 13, 10, 3], "multi": false}, {"id": "impacts", "title": "Reported Impacts of Cyber Incidents", "type": "bar", "labels": ["No Impact", "Mental Stress and Anxiety", "Fear of using digital platforms", "Damage to Professional Reputation", "Financial Loss", "Loss of Work Productivity", "Had to change job / Take leave"], "values": [55, 35, 30, 23, 22, 21, 14], "multi": true}, {"id": "policy", "title": "Awareness of Workplace Cybersecurity / POSH Policy", "type": "doughnut", "labels": ["Not Aware", "Yes, Clearly Defined", "No Policy", "Yes, but not effective"], "values": [56, 25, 13, 7], "multi": false}, {"id": "reporting", "title": "Cyber Incident Reporting", "type": "bar", "labels": ["Not Applicable", "No, Did not report", "Yes, Reported to Police / Cybercrime Portal", "Yes, Reported to Organization", "Wanted to report but hesitated"], "values": [53, 38, 7, 2, 1], "multi": false}, {"id": "legal", "title": "Awareness of Legal Provisions", "type": "bar", "labels": ["Not Aware", "Need Guidance", "Yes, Fully Aware", "Somewhat Aware"], "values": [43, 27, 17, 14], "multi": false}, {"id": "challenges", "title": "Challenges in Evidence Preservation or Complaint Filing", "type": "bar", "labels": ["No Challenges", "Yes, Difficulty in filing complaint", "Yes, Faced difficulty in preserving evidence", "Yes, Lack of support from organization", "Didn't faced this problem"], "values": [77, 12, 8, 3, 1], "multi": false}, {"id": "support", "title": "Organizational / Colleague Support", "type": "bar", "labels": ["Not Applicable", "Very Supportive", "Not Supportive", "Somewhat Supportive", "Faced victim blaming"], "values": [35, 26, 21, 18, 1], "multi": false}];
-const summary=document.getElementById('summary');summaryData.forEach(x=>{const el=document.createElement('article');el.className='metric';el.innerHTML=`<div class="label">${x.label}</div><strong>${x.value}</strong><small>${x.note}</small>`;summary.appendChild(el)});
-const chartArea=document.getElementById('charts');const palette=['#286b9b','#168b87','#e3a23b','#8b6bb1','#d46b72','#5e9dce','#7c9b65','#d18a48','#64748b','#a66b8f'];
-chartData.forEach(c=>{const card=document.createElement('article');card.className='chart-card';const h=document.createElement('h3');h.textContent=c.title+(c.multi?' · Multiple selections':'');const holder=document.createElement('div');holder.className='canvas-wrap';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',c.title);canvas.setAttribute('role','img');holder.appendChild(canvas);card.append(h,holder);chartArea.appendChild(card);new Chart(canvas,{type:c.type==='doughnut'?'doughnut':'bar',data:{labels:c.labels,datasets:[{label:'Number of responses',data:c.values,backgroundColor:c.type==='doughnut'?palette:palette[0],borderColor:c.type==='doughnut'?'#ffffff':'#286b9b',borderWidth:c.type==='doughnut'?2:0,borderRadius:c.type==='bar'?6:0}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'x',plugins:{legend:{display:c.type==='doughnut',position:'bottom'},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed.y??ctx.parsed} responses`}}},scales:c.type==='bar'?{y:{beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Number of responses'}},x:{ticks:{autoSkip:false,maxRotation:45,minRotation:0}}}:{}}});});
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAware | Survey Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<style>
+:root{--navy:#17324d;--blue:#2563eb;--bg:#f3f6fb;--card:#fff;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#1e293b}
+header{background:linear-gradient(120deg,#17324d,#2563eb);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}
+header p{margin:0;opacity:.92}
+.container{max-width:1200px;margin:24px auto;padding:0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.stat,.chart-card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 3px 14px #0f172a0c}
+.stat small{color:var(--muted);display:block;margin-bottom:8px}
+.stat strong{font-size:28px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.chart-card h2{font-size:18px;color:var(--navy);margin:0 0 5px}
+.chart-card p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.chart-wrap{height:300px;position:relative}
+.note{background:#eaf1ff;border-left:4px solid var(--blue);padding:14px 16px;border-radius:8px;margin:20px 0;color:#334155;font-size:14px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:480px){.chart-wrap{height:280px}.chart-card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CyberAware Survey Dashboard</h1>
+  <p>Cybersecurity awareness among working women · Survey responses</p>
+</header>
+<main class="container">
+  <section class="stats">
+    <div class="stat"><small>Total survey responses</small><strong>101</strong></div>
+    <div class="stat"><small>Somewhat aware</small><strong>39.6%</strong></div>
+    <div class="stat"><small>Reported threat experience: Yes</small><strong>10.9%</strong></div>
+    <div class="stat"><small>Not aware of workplace policy</small><strong>55.4%</strong></div>
+  </section>
+
+  <section class="grid">
+    <article class="chart-card"><h2>Professional Background</h2><p>Distribution of respondents (%)</p><div class="chart-wrap"><canvas id="background"></canvas></div></article>
+    <article class="chart-card"><h2>Cybersecurity Awareness</h2><p>Self-reported awareness level (%)</p><div class="chart-wrap"><canvas id="awareness"></canvas></div></article>
+    <article class="chart-card"><h2>Cyber Threat / Harassment Experience</h2><p>Respondents' answers (%)</p><div class="chart-wrap"><canvas id="experience"></canvas></div></article>
+    <article class="chart-card"><h2>Workplace Cybersecurity / POSH Policy</h2><p>Awareness of workplace policy (%)</p><div class="chart-wrap"><canvas id="policy"></canvas></div></article>
+
+    <article class="chart-card"><h2>Familiarity with Cyber Threats</h2><p>Number of respondents</p><div class="chart-wrap"><canvas id="familiarity"></canvas></div></article>
+    <article class="chart-card"><h2>Digital Platform Usage</h2><p>Number of respondents</p><div class="chart-wrap"><canvas id="usage"></canvas></div></article>
+    <article class="chart-card"><h2>Types of Threats Experienced / Identified</h2><p>Multiple selections allowed; counts are selections</p><div class="chart-wrap"><canvas id="threats"></canvas></div></article>
+    <article class="chart-card"><h2>Reported Impacts</h2><p>Multiple selections allowed; counts are selections</p><div class="chart-wrap"><canvas id="impacts"></canvas></div></article>
+    <article class="chart-card"><h2>Awareness of Legal Provisions</h2><p>Number of respondents</p><div class="chart-wrap"><canvas id="legal"></canvas></div></article>
+    <article class="chart-card"><h2>Cyber Incident Reporting</h2><p>Number of respondents</p><div class="chart-wrap"><canvas id="reporting"></canvas></div></article>
+  </section>
+  <div class="note"><strong>How to read these charts:</strong> Pie/doughnut charts now show each segment's percentage directly inside the chart. Tap or hover over a segment to see its response count and percentage. Multiple-selection questions can have totals greater than 101 because respondents could select more than one answer. Percentages for single-choice questions are calculated from 101 responses.</div>
+</main>
+<footer>CyberAware Survey Dashboard · Descriptive summary of 101 survey responses</footer>
+<script>
+Chart.register(ChartDataLabels);
+const palette=['#2563eb','#14b8a6','#f59e0b','#8b5cf6','#ef476f','#64748b','#84cc16','#0ea5e9'];
+function doughnut(id,labels,values){
+ const total=values.reduce((a,b)=>a+b,0);
+ new Chart(document.getElementById(id),{
+  type:'doughnut',
+  data:{labels,datasets:[{data:values,backgroundColor:palette,borderColor:'#fff',borderWidth:2,hoverOffset:7}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'43%',
+   plugins:{
+    legend:{position:'bottom',labels:{boxWidth:12,padding:12,font:{size:11}}},
+    tooltip:{callbacks:{label:(ctx)=>{const v=ctx.raw;return `${ctx.label}: ${v} (${(v/total*100).toFixed(1)}%)`;}}},
+    datalabels:{color:'#fff',font:{weight:'bold',size:12},textStrokeColor:'#334155',textStrokeWidth:1,
+      formatter:(v)=>`${(v/total*100).toFixed(1)}%`,
+      display:(ctx)=>ctx.dataset.data[ctx.dataIndex]/total>=0.045}
+   }
+  }
+ });
+}
+function bars(id,labels,values){
+ new Chart(document.getElementById(id),{
+  type:'bar',data:{labels,datasets:[{data:values,backgroundColor:'#3984d6',borderRadius:6,maxBarThickness:48}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{display:false},datalabels:{anchor:'end',align:'right',color:'#334155',font:{weight:'bold'},formatter:v=>v}},
+   scales:{x:{beginAtZero:true,ticks:{precision:0},grid:{color:'#e8edf4'}},y:{grid:{display:false},ticks:{font:{size:11}}}}
+  }
+ });
+}
+doughnut('background',['Education / Academics','Corporate / Private Sector','Other','Business / Self-employed','Healthcare','Government / Public Sector','Banking / Finance / Insurance','IT / Technology'],[28,17,17,15,7,7,5,5]);
+doughnut('awareness',['Somewhat Aware','Very Aware','Neutral','Not Aware at all','Less Aware'],[40,22,16,15,8]);
+doughnut('experience',['No','Maybe / Not Sure','Yes'],[71,19,11]);
+doughnut('policy',['Not Aware','Yes, Clearly Defined','No Policy','Yes, but not effective'],[56,25,13,7]);
+bars('familiarity',['Not Familiar','Partially Familiar','Fully Familiar','Heard of but not clear'],[33,28,23,17]);
+bars('usage',['Several times a day','Only when required','Almost continuously','Occasionally'],[45,26,24,6]);
+bars('threats',['Phishing / fake links','Financial / transaction fraud','Impersonation / fake profiles'],[45,25,22]);
+bars('impacts',['No Impact','Mental stress / anxiety','Fear of using digital platforms','Reputational damage','Financial loss','Reduced productivity'],[51,35,30,23,22,21]);
+bars('legal',['Not Aware','Need Guidance','Fully Aware','Somewhat Aware'],[43,27,17,14]);
+bars('reporting',['Not Applicable','No, Did not report','Reported to Police / Cybercrime Portal','Reported to Organization','Wanted to report but hesitated'],[53,38,7,2,1]);
+</script>
+</body>
+</html>
